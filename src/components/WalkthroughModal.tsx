@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { X, CheckCircle2, Circle, ArrowRight, Compass } from "lucide-react";
+import { X, CheckCircle2, Circle, ArrowRight, Compass, ShieldAlert } from "lucide-react";
 
 interface WalkthroughModalProps {
   open: boolean;
@@ -12,59 +12,67 @@ interface WalkthroughModalProps {
 const STEPS = [
   {
     number: 1,
-    title: "Explore the redesigned website & public governing documents",
+    title: "Modernized neighborhood website",
     description:
-      "Browse the homepage, authentic TRACC photography, public governing documents (no shared universal password), and HOA board overview.",
+      "Explore the homepage, authentic TRACC photography, mobile-friendly navigation, resident guide, and current five-member HOA Board overview.",
     href: "/",
     cta: "Open Homepage",
   },
   {
     number: 2,
-    title: "Test a digital Resident Service form (with sample data)",
+    title: "Easy access to community documents",
     description:
-      "Try Reserve the Pool (2026 fee & holiday checks), Request Pool Access Card (27 rules & multi-owner signatures), Gate Access, or ARC Modification—complete with PDF download and simulated email preview.",
+      "Review how recorded governing documents (CC&Rs, deed restrictions, bylaws, policies, and blank forms) are accessible without a shared password, while sensitive records stay restricted.",
+    href: "/documents",
+    cta: "Open Documents",
+  },
+  {
+    number: 3,
+    title: "Digital homeowner request submission",
+    description:
+      "Try any of the six online Resident Services forms (Gate Remote, Gate Access, Pool Access Card, Reserve the Pool, ARC Modification, or Homeowner Info) using the built-in Fill Sample Demo Data button.",
     href: "/services",
     cta: "Open Resident Services",
   },
   {
-    number: 3,
-    title: "Review submitted requests in the Board Resident Requests queue",
+    number: 4,
+    title: "Administrative review of the submitted request",
     description:
-      "Switch to the Board Administration Portal to filter requests, inspect details & simulated email notifications, assign a committee, add internal notes, and update status.",
+      "Switch to the Board Admin Portal's Resident Requests queue to review submitted details, preview board & homeowner emails, assign a committee, add internal notes, and update status.",
     href: "/admin/requests",
     cta: "Open Request Queue",
   },
   {
-    number: 4,
-    title: "Create and publish a community announcement",
-    description:
-      "Draft a new neighborhood update, mark it as Important or Featured, preview it, and click Publish—then confirm it immediately appears on the public website.",
-    href: "/admin/content",
-    cta: "Go to Website Content",
-  },
-  {
     number: 5,
-    title: "Compose & simulate sending a neighborhood-wide email",
+    title: "Website announcement creation and publication",
     description:
-      "Pick a template, choose an audience group, preview the email, and confirm simulated delivery—then inspect Communication History.",
-    href: "/admin/communications",
-    cta: "Open Communications",
+      "Create and publish a sample community announcement in Website Content, then return to the public website to see it appear immediately.",
+    href: "/admin/content",
+    cta: "Open Website Content",
   },
   {
     number: 6,
-    title: "Explore resident contact management & CSV validator",
+    title: "Neighborhood-wide email composition and simulated delivery",
     description:
-      "Filter the 132 fictional TRACC properties by missing contacts, duplicates, or bounced emails, edit a household record, or test the CSV import validator.",
+      "Choose a template and resident audience, preview the email, and confirm a simulated send—then inspect Communication History (no real emails are ever sent).",
+    href: "/admin/communications",
+    cta: "Open Neighborhood Email",
+  },
+  {
+    number: 7,
+    title: "Resident contact management",
+    description:
+      "Browse the 132 fictional TRACC properties, filter by missing contact info or duplicate emails, edit a sample record, or test the CSV import validator.",
     href: "/admin/contacts",
     cta: "Open Resident Contacts",
   },
   {
-    number: 7,
-    title: "Update a community event or document visibility",
+    number: 8,
+    title: "Community calendar and document management",
     description:
-      "Add or cancel a calendar event, or toggle a document between Public and Resident-Restricted visibility, then verify the change on the public site.",
-    href: "/admin/documents",
-    cta: "Manage Documents",
+      "Add or cancel a sample calendar event or adjust a document's Public vs. Resident-Restricted visibility, and verify the update on the public website.",
+    href: "/admin/calendar",
+    cta: "Open Calendar Manager",
   },
 ];
 
@@ -95,7 +103,7 @@ export function WalkthroughModal({ open, onClose }: WalkthroughModalProps) {
                 Board Reviewer Guided Walkthrough
               </h2>
               <p className="text-xs text-stone-600">
-                9 quick steps to evaluate the modernized website and board portal
+                8 quick steps to evaluate the modernized website and board portal
               </p>
             </div>
           </div>
@@ -110,10 +118,14 @@ export function WalkthroughModal({ open, onClose }: WalkthroughModalProps) {
         </div>
 
         <div className="p-6 overflow-y-auto space-y-3">
-          <div className="p-3.5 rounded-md bg-pine-50 border border-pine-100 text-xs text-pine-900 leading-relaxed">
-            <strong>Safe Sandbox:</strong> All changes stay inside your browser&apos;s local storage.
-            No real emails are sent, no existing TRACC systems are connected, and you can click{" "}
-            <strong>Reset Demo</strong> in the top bar at any time.
+          <div className="p-3.5 rounded-md bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed flex items-start gap-2">
+            <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+            <div>
+              <strong>Use Fictional Sample Data Only:</strong> Please use the built-in sample data
+              buttons rather than entering real personal information, real signatures, actual gate
+              access codes, or confidential documents. All changes stay privately on your device, no
+              real emails are sent, and you can click <strong>Reset Demo</strong> anytime.
+            </div>
           </div>
 
           <ol className="space-y-2.5">

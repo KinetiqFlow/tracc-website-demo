@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Send, CheckCircle2, Info, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import { Mail, Send, CheckCircle2, Info, ShieldAlert, ArrowRight } from "lucide-react";
 import { PublicShell } from "@/components/PublicShell";
 import { useDemo } from "@/lib/store";
 
@@ -217,6 +218,23 @@ export default function ContactPage() {
 
           {/* Direct Association Contacts */}
           <div className="lg:col-span-5 space-y-5">
+            <div className="bg-pine-50 rounded-md border border-pine-200 p-5 space-y-2.5">
+              <h2 className="text-base font-serif font-semibold text-pine-950">
+                Submitting a Gate, Pool, ARC, or Contact Request?
+              </h2>
+              <p className="text-xs text-pine-900 leading-relaxed">
+                Use our guided online Resident Services forms to submit structured requests with
+                automatic reference numbers and PDF receipts.
+              </p>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-pine-800 hover:bg-pine-900 text-white text-xs font-semibold transition-colors"
+              >
+                Open Resident Services
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
             <div className="bg-white rounded-md border border-stone-200 p-6 space-y-4">
               <h2 className="text-lg font-serif font-semibold text-stone-950">
                 Association Email Contacts
@@ -238,13 +256,17 @@ export default function ContactPage() {
 
                 <div className="p-3.5 rounded bg-stone-50 border border-stone-200">
                   <div className="text-xs font-semibold uppercase tracking-wider text-sand-700">
-                    Architectural Committee &amp; Title Transfers
+                    Architectural Committee (ARC) &amp; Title Transfers
                   </div>
                   <div className="mt-1 flex items-center gap-2 font-medium text-stone-900">
                     <Mail className="w-4 h-4 text-pine-800" />
-                    {state.siteSettings.arcEmail}
+                    ARC Applications: {state.emailRouting.arcDestination}
                   </div>
-                  <p className="mt-1 text-xs text-stone-600">
+                  <div className="mt-1 flex items-center gap-2 text-xs text-stone-700">
+                    <Mail className="w-3.5 h-3.5 text-stone-500" />
+                    Title / Accounting: {state.siteSettings.arcEmail}
+                  </div>
+                  <p className="mt-1.5 text-xs text-stone-600">
                     Exterior modification (ARC) applications and closing/title transfer paperwork.
                   </p>
                 </div>

@@ -742,7 +742,7 @@ export default function AdminCommunicationsPage() {
                       <div className="flex flex-wrap items-center gap-4 text-xs">
                         <div className="text-center px-3 py-1.5 rounded bg-stone-50 border border-stone-200">
                           <div className="font-bold text-stone-950">{cmp.stats.delivered}</div>
-                          <div className="text-stone-500">Delivered</div>
+                          <div className="text-stone-500">Sim. Delivered</div>
                         </div>
                         <div className="text-center px-3 py-1.5 rounded bg-stone-50 border border-stone-200">
                           <div className="font-bold text-pine-800">
@@ -750,11 +750,11 @@ export default function AdminCommunicationsPage() {
                               ? `${Math.round((cmp.stats.opened / cmp.stats.delivered) * 100)}%`
                               : "0%"}
                           </div>
-                          <div className="text-stone-500">Est. Opened</div>
+                          <div className="text-stone-500">Sim. Opened</div>
                         </div>
                         <div className="text-center px-3 py-1.5 rounded bg-amber-50 border border-amber-200">
                           <div className="font-bold text-amber-900">{cmp.stats.bounced}</div>
-                          <div className="text-amber-800">Bounced</div>
+                          <div className="text-amber-800">Sim. Bounced</div>
                         </div>
                         <button
                           type="button"
