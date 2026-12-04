@@ -40,7 +40,9 @@ export default function AdminDashboardPage() {
   const upcomingEvents = state.events.filter(
     (e) => e.published && e.status === "scheduled"
   ).length;
-  const sentCampaigns = state.campaigns.filter((c) => c.status === "sent");
+  const openRequests = state.residentRequests.filter(
+    (r) => r.status === "New" || r.status === "Under Review" || r.status === "Additional Information Required"
+  ).length;
   const recentDocs = [...state.documents]
     .filter((d) => !d.archived)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
@@ -88,11 +90,11 @@ export default function AdminDashboardPage() {
       accent: "text-sand-700 bg-sand-100",
     },
     {
-      label: "Sent Email Campaigns",
-      value: sentCampaigns.length,
-      sub: "Simulated delivery history",
+      label: "Open Resident Requests",
+      value: openRequests,
+      sub: `${state.residentRequests.length} total digital form submissions`,
       icon: Send,
-      href: "/admin/communications",
+      href: "/admin/requests",
       accent: "text-pine-800 bg-pine-50",
     },
   ];

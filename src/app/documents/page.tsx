@@ -134,15 +134,35 @@ export default function DocumentsPage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
-        <div className="p-4 rounded-md bg-pine-50 border border-pine-100 flex items-start gap-2.5 text-xs text-pine-950">
-          <ShieldCheck className="w-4 h-4 text-pine-800 shrink-0 mt-0.5" />
-          <span>
-            <strong>Document Access Model:</strong> Public forms (Gate, Pool, ARC) are hosted
-            locally from the existing public website. Resident-restricted records (Deed
-            Restrictions, Policies, Minutes) are represented by fictional sample placeholders—no
-            password-protected files were copied, and a future production deployment would protect
-            them with individual resident accounts instead of a shared universal password.
-          </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-8 p-4 rounded-md bg-pine-50 border border-pine-100 flex items-start gap-2.5 text-xs text-pine-950 leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-pine-800 shrink-0 mt-0.5" />
+            <div>
+              <strong>Proposed Simplified Public Access (No Universal Shared Password):</strong>{" "}
+              Recorded governing documents—CC&amp;Rs, Deed Restrictions, Bylaws, Recorded Amendments,
+              Recorded HOA Policies, Architectural Guidelines, Community Rules, and blank forms—are
+              proposed to be <strong>publicly accessible without login</strong> as a usability
+              improvement (supported by Texas Property Code §§ 202.006 &amp; 207.006 for recorded
+              dedicatory instruments). Sensitive records (resident contacts, individual financial
+              accounts, violation/enforcement records, submitted homeowner requests, gate
+              credentials, and confidential admin files) remain strictly restricted.
+            </div>
+          </div>
+          <div className="lg:col-span-4 p-4 rounded-md bg-sand-50 border border-sand-200 flex flex-col justify-between gap-2 text-xs">
+            <div>
+              <strong className="text-stone-950">Need to submit a request?</strong>
+              <p className="text-stone-600 mt-0.5">
+                Skip printing &amp; scanning—submit Gate, Pool, ARC, and Contact updates directly
+                online.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center px-3 py-2 rounded bg-pine-800 hover:bg-pine-900 text-white font-semibold"
+            >
+              Open Resident Services →
+            </Link>
+          </div>
         </div>
 
         {docs.length === 0 ? (

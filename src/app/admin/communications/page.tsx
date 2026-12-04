@@ -256,8 +256,11 @@ export default function AdminCommunicationsPage() {
           <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p>
-              <strong>100% Simulated Communications:</strong> No real emails are ever sent and no
-              external email provider (Yahoo, SendGrid, Resend, PostGrid) is connected.
+              <strong>100% Simulated Communications &amp; Provider Capabilities Note:</strong> No real
+              emails are ever sent and no external email provider is connected. If TRACC uses its
+              existing Yahoo Mail account via server-side SMTP in production, basic sending works
+              cleanly, while advanced open-rate and automated bounce-webhook tracking shown in this
+              demo would require a dedicated transactional email service (e.g., Resend or Postmark).
             </p>
             <p className="text-amber-900">
               <strong>Routine vs. Legally Required Notices:</strong> Bulk email is ideal for routine

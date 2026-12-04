@@ -9,7 +9,10 @@ import type {
   AdminPermissionMember,
   SiteSettings,
   ActivityLogEntry,
+  ResidentRequest,
+  EmailRoutingConfig,
 } from "./types";
+import { emailService } from "./email-service";
 
 export const BOARD_MEMBERS = [
   { name: "Josh Riche", role: "President", focus: "Community Leadership & Gate Operations" },
@@ -478,43 +481,75 @@ const initialDocuments: CommunityDocument[] = [
     archived: false,
   },
   {
-    id: "doc-res-1",
-    title: "Deed Restrictions & Covenants (CC&Rs) — Sample Restricted Document",
+    id: "doc-gov-1",
+    title: "Deed Restrictions & CC&Rs (Recorded Dedicatory Instrument — Placeholder)",
     category: "Governing Documents",
     description:
-      "Fictional demonstration placeholder illustrating how official Deed Restrictions would be hosted in the resident-restricted document area.",
-    visibility: "resident",
-    version: "Sample v1.0",
-    updatedAt: "2026-10-01",
-    fileSize: "Sample Preview",
-    fileType: "PDF (Demo)",
+      "Proposed public access without login (aligned with Texas Property Code §§ 202.006 & 207.006). Placeholder until the HOA supplies the recorded PDF.",
+    visibility: "public",
+    version: "HOA Upload Pending",
+    updatedAt: "2026-12-01",
+    fileSize: "Placeholder",
+    fileType: "PDF (Placeholder)",
     isSample: true,
     archived: false,
     samplePreviewContent:
-      "DEMONSTRATION PLACEHOLDER — DEED RESTRICTIONS & COVENANTS\n\nIn a production deployment, the official recorded TRACC Deed Restrictions & Covenants would be stored securely here behind individual resident authentication (replacing the legacy shared universal password).\n\nNo private or password-protected HOA documents from the existing website have been copied into this prototype.",
+      "PUBLIC GOVERNING DOCUMENT PLACEHOLDER — DEED RESTRICTIONS & CC&Rs\n\nProposed Improvement: Make recorded CC&Rs, deed restrictions, bylaws, and recorded amendments publicly accessible without a shared universal password (supported by Texas Property Code §§ 202.006 & 207.006 for recorded dedicatory instruments).\n\nNo password-protected document from reserveatcypresscreek.com was bypassed or copied. Once approved by the Board, the official recorded PDF will be hosted directly here.",
   },
   {
-    id: "doc-res-2",
-    title: "TRACC Policies & Architectural Guidelines — Sample Restricted Document",
-    category: "Policies & Guidelines",
+    id: "doc-gov-2",
+    title: "Bylaws & Recorded Amendments (Placeholder)",
+    category: "Governing Documents",
     description:
-      "Fictional demonstration placeholder representing neighborhood architectural standards, fencing guidelines, and common-area policies.",
-    visibility: "resident",
-    version: "Sample v2.1",
-    updatedAt: "2026-09-15",
-    fileSize: "Sample Preview",
-    fileType: "PDF (Demo)",
+      "Community Association bylaws and recorded amendments—proposed for open public access so homeowners, buyers, and title companies can locate them easily.",
+    visibility: "public",
+    version: "HOA Upload Pending",
+    updatedAt: "2026-12-01",
+    fileSize: "Placeholder",
+    fileType: "PDF (Placeholder)",
     isSample: true,
     archived: false,
     samplePreviewContent:
-      "DEMONSTRATION PLACEHOLDER — POLICIES & GUIDELINES\n\nThis sample entry demonstrates how board members can organize, version, and control visibility for HOA policies and ARC guidelines without editing WordPress pages manually.",
+      "PUBLIC GOVERNING DOCUMENT PLACEHOLDER — BYLAWS & RECORDED AMENDMENTS\n\nPlaceholder awaiting official recorded PDF files from the TRACC Board of Directors. No password-protected file from the existing website was accessed.",
+  },
+  {
+    id: "doc-pol-1",
+    title: "Recorded HOA Policies, Architectural Guidelines & Community Rules (Placeholder)",
+    category: "Policies & Guidelines",
+    description:
+      "Architectural Review (ARC) standards, recorded association policies, and community rules—proposed for public access without requiring a shared password.",
+    visibility: "public",
+    version: "HOA Upload Pending",
+    updatedAt: "2026-12-01",
+    fileSize: "Placeholder",
+    fileType: "PDF (Placeholder)",
+    isSample: true,
+    archived: false,
+    samplePreviewContent:
+      "PUBLIC POLICY PLACEHOLDER — ARCHITECTURAL GUIDELINES & COMMUNITY RULES\n\nMaking recorded policies, architectural guidelines, and community rules publicly accessible helps homeowners plan exterior improvements accurately before submitting an ARC request.\n\nPlaceholder awaiting official HOA PDF files.",
+  },
+  {
+    id: "doc-res-1",
+    title: "Neighborhood Resident Directory (Restricted Sensitive Record — Sample)",
+    category: "Other Resident Resources",
+    description:
+      "Restricted to authenticated residents/board only. Protects resident names, addresses, phone numbers, and communication preferences.",
+    visibility: "resident",
+    version: "Restricted Sample",
+    updatedAt: "2026-10-15",
+    fileSize: "Restricted",
+    fileType: "Protected Record",
+    isSample: true,
+    archived: false,
+    samplePreviewContent:
+      "RESTRICTED ACCESS EXAMPLE — RESIDENT CONTACT DIRECTORY\n\nSensitive records—including resident contact information, individual homeowner financial records, violation/enforcement records, submitted homeowner requests, gate credentials, and confidential board documents—remain strictly restricted to authorized individual accounts (never a shared universal password).",
   },
   {
     id: "doc-res-3",
-    title: "Q3 2026 HOA Board Meeting Minutes — Sample Restricted Document",
+    title: "Q3 2026 HOA Board Meeting Minutes & Administrative Packet (Restricted Sample)",
     category: "Meeting Minutes",
     description:
-      "Fictional sample minutes demonstrating structured meeting record archiving for resident review.",
+      "Fictional sample minutes & board administrative packet demonstrating restricted-access handling for confidential administrative records.",
     visibility: "resident",
     version: "Approved Draft (Sample)",
     updatedAt: "2026-10-14",
@@ -745,6 +780,210 @@ const initialActivityLog: ActivityLogEntry[] = [
   },
 ];
 
+const initialEmailRouting: EmailRoutingConfig = {
+  generalDestination: "reserveatcypresscreek@yahoo.com",
+  arcDestination: "TRACC_ARC@yahoo.com",
+};
+
+function buildInitialResidentRequests(): ResidentRequest[] {
+  const seedSpecs: Array<{
+    id: string;
+    ref: string;
+    type: ResidentRequest["type"];
+    typeLabel: string;
+    homeownerName: string;
+    propertyAddress: string;
+    email: string;
+    phone: string;
+    submittedAt: string;
+    status: ResidentRequest["status"];
+    assignedTo: string;
+    summary: string;
+    details: Record<string, string>;
+    hoaOfficeFields?: Record<string, string>;
+    attachments: ResidentRequest["attachments"];
+    sourceFormPdf: string;
+    notes: ResidentRequest["internalNotes"];
+  }> = [
+    {
+      id: "req-demo-1",
+      ref: "TRACC-2026-4102",
+      type: "pool_reservation",
+      typeLabel: "Pool Reservation Request",
+      homeownerName: "David Caldwell (Demo)",
+      propertyAddress: "14210 Cypress Reserve Dr",
+      email: "david.caldwell3@example.com",
+      phone: "(281) 555-2104",
+      submittedAt: "2026-12-02T15:20:00Z",
+      status: "Under Review",
+      assignedTo: "Steven Schaefer (Pool Committee)",
+      summary: "3-hour birthday gathering on May 22, 2027 (Est. $150 rental + $200 refundable deposit)",
+      details: {
+        "Requested Date": "2027-05-22",
+        "Time Window": "1:00 PM – 4:00 PM (3 hours)",
+        "Estimated Guests": "14 adults, 12 children",
+        "Event Description": "Family birthday afternoon swim (Demo sample)",
+        "Estimated Rental Fee": "$150 ($100 base 2 hrs + $50 additional hour)",
+        "Refundable Deposit (Separate Check)": "$200 (returned after Pool Committee post-event inspection)",
+        "Total Two-Check Amount Upon Approval": "$350 (2 separate checks required upon approval)",
+        "Pool Rules Acknowledged": "Yes — No alcohol, standard rules apply",
+      },
+      hoaOfficeFields: {
+        "Fee Check Receipt Date": "Pending approval",
+        "Refundable Deposit ($200 Separate Check)": "Pending approval",
+      },
+      attachments: [],
+      sourceFormPdf: "/documents/form-pool-reservation-2026.pdf",
+      notes: [
+        {
+          id: "note-1",
+          author: "Steven Schaefer (Demo)",
+          timestamp: "2026-12-03T10:15:00Z",
+          text: "Verified date is outside Memorial Day weekend and meets 2-week advance notice. Confirming assessment good standing before sending check instructions.",
+        },
+      ],
+    },
+    {
+      id: "req-demo-2",
+      ref: "TRACC-2026-4108",
+      type: "arc_modification",
+      typeLabel: "Architectural Modification Request",
+      homeownerName: "Emily Fletcher (Demo)",
+      propertyAddress: "14318 Timber Creek Ln",
+      email: "emily.fletcher6@example.com",
+      phone: "(281) 555-3491",
+      submittedAt: "2026-12-03T11:45:00Z",
+      status: "New",
+      assignedTo: "Architectural Review Committee (ARC)",
+      summary: "Backyard covered patio extension & cedar pergola (Est. Jan–Feb 2027)",
+      details: {
+        "Type of Improvement": "Covered Patio Extension & Cedar Pergola",
+        "Legal Description": "Section 1, Block 2, Lot 14",
+        "Contractor": "Cypress Outdoor Living LLC (Demo) — (281) 555-8820",
+        "Permission to Contact Contractor": "Yes",
+        "Proposed Schedule": "2027-01-15 to 2027-02-20",
+        "Pool Construction ($1,000 Damage Deposit)": "Not applicable (non-pool project)",
+        "Project Description": "14x18 cedar patio cover matching existing roof shingle color and brick columns.",
+        "30-Day Review & Permit Acknowledgment": "Acknowledged (Simulated e-signature on file)",
+      },
+      hoaOfficeFields: {
+        "Date Application Received": "2026-12-03",
+        "Date Application Processed": "Pending",
+        "Need More Information Letter Mailed": "N/A",
+      },
+      attachments: [
+        { id: "att-1", category: "Elevation Drawing (Front & Side)", fileName: "patio-elevations-sample.pdf", fileSize: "420 KB" },
+        { id: "att-2", category: "Lot Survey (Drawn to Scale)", fileName: "lot-survey-marked-sample.pdf", fileSize: "615 KB" },
+        { id: "att-3", category: "Exterior Material Photos / Samples", fileName: "shingle-and-cedar-swatch.jpg", fileSize: "285 KB" },
+      ],
+      sourceFormPdf: "/documents/form-arc-review.pdf",
+      notes: [],
+    },
+    {
+      id: "req-demo-3",
+      ref: "TRACC-2026-4115",
+      type: "gate_remote",
+      typeLabel: "Gate Remote Request",
+      homeownerName: "Robert Ingram (Demo)",
+      propertyAddress: "14410 Egret Pond Ct",
+      email: "robert.ingram12@example.com",
+      phone: "(281) 555-4412",
+      submittedAt: "2026-12-04T09:10:00Z",
+      status: "New",
+      assignedTo: "Josh Riche (Gate Committee)",
+      summary: "1 Replacement gate transmitter (Existing ID: 48219)",
+      details: {
+        "Request Type": "Replacement (proposed usability category)",
+        "Number of Transmitters Requested": "1",
+        "Existing 5-Digit Transmitter ID(s)": "48219",
+        "Additional Comments": "Existing remote housing cracked; still activates intermittently.",
+      },
+      attachments: [],
+      sourceFormPdf: "/documents/form-homeowner-gate.pdf",
+      notes: [],
+    },
+    {
+      id: "req-demo-4",
+      ref: "TRACC-2026-4119",
+      type: "homeowner_info",
+      typeLabel: "Homeowner Information Update",
+      homeownerName: "Sarah Bennett (Demo)",
+      propertyAddress: "14514 Willow Bend Way",
+      email: "sarah.bennett2@example.com",
+      phone: "(281) 555-1922",
+      submittedAt: "2026-12-04T13:05:00Z",
+      status: "Additional Information Required",
+      assignedTo: "Judy Fehnel (Communications)",
+      summary: "Updated cell phone, secondary email, and neighborhood directory preferences",
+      details: {
+        "Block / Lot": "Block 4, Lot 09",
+        "Spouse / Additional Owner": "Aaron Bennett (Demo)",
+        "Primary Email": "sarah.bennett2@example.com",
+        "Additional Email": "aaron.bennett2@example.com",
+        "Neighborhood Email Updates": "Opted In",
+        "Publish Name & Address in Neighborhood-Only Directory": "Yes",
+        "Publish Phone Number in Neighborhood-Only Directory": "No",
+      },
+      attachments: [],
+      sourceFormPdf: "/documents/form-homeowner-gate.pdf",
+      notes: [
+        {
+          id: "note-2",
+          author: "Judy Fehnel (Demo)",
+          timestamp: "2026-12-04T13:30:00Z",
+          text: "Sent quick verification check before updating master contact roster.",
+        },
+      ],
+    },
+  ];
+
+  return seedSpecs.map((s) => {
+    const emails = emailService.buildRequestEmails({
+      referenceNumber: s.ref,
+      type: s.type,
+      typeLabel: s.typeLabel,
+      homeownerName: s.homeownerName,
+      propertyAddress: s.propertyAddress,
+      email: s.email,
+      phone: s.phone,
+      submittedAt: s.submittedAt,
+      details: s.details,
+      attachments: s.attachments,
+      routing: initialEmailRouting,
+    });
+    return {
+      id: s.id,
+      referenceNumber: s.ref,
+      type: s.type,
+      typeLabel: s.typeLabel,
+      homeownerName: s.homeownerName,
+      propertyAddress: s.propertyAddress,
+      email: s.email,
+      phone: s.phone,
+      submittedAt: s.submittedAt,
+      status: s.status,
+      assignedTo: s.assignedTo,
+      summary: s.summary,
+      details: s.details,
+      hoaOfficeFields: s.hoaOfficeFields,
+      attachments: s.attachments,
+      boardEmailPreview: emails.boardEmail,
+      homeownerEmailPreview: emails.homeownerEmail,
+      internalNotes: s.notes,
+      activityHistory: [
+        {
+          id: `hist-${s.id}-1`,
+          timestamp: s.submittedAt,
+          actor: s.homeownerName,
+          summary: `Submitted ${s.typeLabel} (${s.ref}) — routed to ${emails.boardEmail.to}`,
+        },
+      ],
+      sourceFormPdf: s.sourceFormPdf,
+      isDemoData: true,
+    };
+  });
+}
+
 export function createInitialDemoState(): DemoState {
   return {
     announcements: initialAnnouncements,
@@ -756,5 +995,7 @@ export function createInitialDemoState(): DemoState {
     siteSettings: initialSiteSettings,
     activityLog: initialActivityLog,
     inquiries: [],
+    residentRequests: buildInitialResidentRequests(),
+    emailRouting: initialEmailRouting,
   };
 }

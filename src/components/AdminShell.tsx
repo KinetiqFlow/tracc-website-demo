@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  Inbox,
   FileEdit,
   Mail,
   Users,
@@ -16,9 +17,11 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { useDemo } from "@/lib/store";
 
 const ADMIN_NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/requests", label: "Resident Requests", icon: Inbox },
   { href: "/admin/content", label: "Website Content", icon: FileEdit },
   { href: "/admin/communications", label: "Neighborhood Email", icon: Mail },
   { href: "/admin/contacts", label: "Resident Contacts", icon: Users },
@@ -40,6 +43,8 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { state } = useDemo();
+  const newRequestsCount = state.residentRequests.filter((r) => r.status === "New").length;
 
   const isActive = (href: string) =>
     href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
@@ -100,7 +105,16 @@ export function AdminShell({
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="flex-1">{item.label}</span>
+                {item.href === "/admin/requests" && newRequestsCount > 0 && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      active ? "bg-sand-500 text-pine-950" : "bg-pine-100 text-pine-900"
+                    }`}
+                  >
+                    {newRequestsCount}
+                  </span>
+                )}
               </Link>
             );
           })}

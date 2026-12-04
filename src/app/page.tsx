@@ -8,9 +8,6 @@ import {
   Calendar,
   KeyRound,
   Waves,
-  Wrench,
-  FileText,
-  Map,
   ClipboardCheck,
   Bell,
   Pin,
@@ -34,40 +31,40 @@ function formatShortDate(iso: string) {
 
 const QUICK_RESOURCES = [
   {
-    title: "Gate Access",
-    description: "Hydraulic gate clickers, call box directory & school bus schedules.",
-    href: "/resources#gate",
+    title: "Request Gate Remote",
+    description: "Order new, additional, or replacement hydraulic gate transmitters online.",
+    href: "/services/gate-remote",
     icon: KeyRound,
   },
   {
-    title: "Pool & Reservations",
-    description: "May–Oct hours, magnetic pool tags, vacuum schedule & private rentals.",
-    href: "/resources#pool",
+    title: "Update Gate Access",
+    description: "Update your personal 4–8 digit gate code, call box directory, or phone link.",
+    href: "/services/gate-access",
+    icon: KeyRound,
+  },
+  {
+    title: "Request Pool Access Card",
+    description: "Review all 27 pool rules, sign the digital waiver, and request a pool tag.",
+    href: "/services/pool-card",
     icon: Waves,
   },
   {
-    title: "Utilities & Services",
-    description: "Best Trash (Tue/Fri), MUD #5 water, Constable Pct. 4 & power.",
-    href: "/resources#utilities",
-    icon: Wrench,
+    title: "Reserve the Pool",
+    description: "Check 2026 rules, calculate fees & deposit, and request a private reservation.",
+    href: "/services/pool-reservation",
+    icon: Calendar,
   },
   {
-    title: "Architectural Requests",
-    description: "Exterior modification guidelines and ARC review application.",
-    href: "/resources#arc",
+    title: "Architectural Modification (ARC)",
+    description: "Submit exterior project plans, contractor details, and drawings online.",
+    href: "/services/arc-modification",
     icon: ClipboardCheck,
   },
   {
-    title: "Documents & Forms",
-    description: "Downloadable gate, pool, and ARC forms plus community records.",
-    href: "/documents",
-    icon: FileText,
-  },
-  {
-    title: "Neighborhood Maps",
-    description: "Subdivision plat, directions, Houston TranStar & evacuation info.",
-    href: "/resources#maps",
-    icon: Map,
+    title: "Update Homeowner Info",
+    description: "Update household emails, phones, and neighborhood directory preferences.",
+    href: "/services/homeowner-info",
+    icon: Users,
   },
 ];
 
@@ -138,23 +135,23 @@ export default function HomePage() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  href="/resources"
+                  href="/services"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-pine-800 hover:bg-pine-700 text-white text-sm font-semibold transition-colors border border-pine-700"
                 >
-                  Resident Resources
+                  Resident Services &amp; Requests
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/documents"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white/95 hover:bg-white text-stone-950 text-sm font-semibold transition-colors"
                 >
-                  Download Forms
+                  Documents &amp; Forms
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/resources"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-stone-900/70 hover:bg-stone-900/90 text-white border border-white/25 text-sm font-medium transition-colors"
                 >
-                  Contact HOA
+                  Resident Guide
                 </Link>
               </div>
             </div>
@@ -377,17 +374,17 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-sand-700">
-                Everyday Essentials
+                Online Resident Services
               </p>
               <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-stone-950 mt-0.5">
-                Quick-Access Resident Resources
+                Submit Resident Requests Online
               </h2>
             </div>
             <Link
-              href="/resources"
+              href="/services"
               className="inline-flex items-center gap-1 text-sm font-medium text-pine-800 hover:text-pine-950"
             >
-              Explore all resources
+              All 6 digital services
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

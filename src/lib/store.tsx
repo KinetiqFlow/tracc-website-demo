@@ -14,10 +14,13 @@ import type {
   ActivityLogEntry,
   ContactInquiry,
   RecipientGroupType,
+  ResidentRequest,
+  ResidentRequestStatus,
+  EmailRoutingConfig,
 } from "./types";
 import { createInitialDemoState } from "./seed-data";
 
-const STORAGE_KEY = "tracc_website_demo_state_v1";
+const STORAGE_KEY = "tracc_website_demo_state_v2";
 
 interface DemoContextValue {
   state: DemoState;
@@ -49,6 +52,19 @@ interface DemoContextValue {
   removeAdminMember: (id: string) => void;
   // Inquiries
   submitInquiry: (inquiry: Omit<ContactInquiry, "id" | "submittedAt">) => void;
+  // Resident Requests & Email Routing
+  addResidentRequest: (req: ResidentRequest) => void;
+  updateResidentRequest: (
+    id: string,
+    updates: {
+      status?: ResidentRequestStatus;
+      assignedTo?: string;
+      hoaOfficeFields?: Record<string, string>;
+    },
+    actor?: string
+  ) => void;
+  addRequestNote: (requestId: string, text: string, author?: string) => void;
+  updateEmailRouting: (routing: EmailRoutingConfig) => void;
   // Helper: compute recipients for a group
   getRecipientsForGroup: (
     group: RecipientGroupType,
@@ -444,6 +460,140 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const addResidentRequest = useCallback((req: ResidentRequest) => {
+    setState((prev) => ({
+      ...prev,
+      residentRequests: [req, ...prev.residentRequests],
+      activityLog: [
+        makeActivity(
+          `Received ${req.typeLabel}`,
+          `${req.referenceNumber} — ${req.homeownerName} (${req.propertyAddress})`,
+          "requests",
+          req.homeownerName
+        ),
+        ...prev.activityLog,
+      ].slice(0, 50),
+    }));
+  }, []);
+
+  const updateResidentRequest = useCallback(
+    (
+      id: string,
+      updates: {
+        status?: ResidentRequestStatus;
+        assignedTo?: string;
+        hoaOfficeFields?: Record<string, string>;
+      },
+      actor = "Board Admin (Demo)"
+    ) => {
+      setState((prev) => {
+        const target = prev.residentRequests.find((r) => r.id === id);
+        if (!target) return prev;
+        const changes: string[] = [];
+        if (updates.status && updates.status !== target.status) {
+          changes.push(`Status changed from ${target.status} to ${updates.status}`);
+        }
+        if (updates.assignedTo !== undefined && updates.assignedTo !== target.assignedTo) {
+          changes.push(`Assigned to ${updates.assignedTo || "Unassigned"}`);
+        }
+        if (updates.hoaOfficeFields) {
+          changes.push("Updated HOA-only administrative fields");
+        }
+        const summary = changes.join("; ") || "Updated request record";
+        const now = new Date().toISOString();
+        const nextRequests = prev.residentRequests.map((r) =>
+          r.id === id
+            ? {
+                ...r,
+                status: updates.status ?? r.status,
+                assignedTo: updates.assignedTo ?? r.assignedTo,
+                hoaOfficeFields: updates.hoaOfficeFields ?? r.hoaOfficeFields,
+                activityHistory: [
+                  {
+                    id: `hist-${Date.now()}`,
+                    timestamp: now,
+                    actor,
+                    summary,
+                  },
+                  ...r.activityHistory,
+                ],
+              }
+            : r
+        );
+        return {
+          ...prev,
+          residentRequests: nextRequests,
+          activityLog: [
+            makeActivity("Updated resident request", `${target.referenceNumber}: ${summary}`, "requests", actor),
+            ...prev.activityLog,
+          ].slice(0, 50),
+        };
+      });
+    },
+    []
+  );
+
+  const addRequestNote = useCallback(
+    (requestId: string, text: string, author = "Board Admin (Demo)") => {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      setState((prev) => {
+        const now = new Date().toISOString();
+        const target = prev.residentRequests.find((r) => r.id === requestId);
+        return {
+          ...prev,
+          residentRequests: prev.residentRequests.map((r) =>
+            r.id === requestId
+              ? {
+                  ...r,
+                  internalNotes: [
+                    {
+                      id: `note-${Date.now()}`,
+                      author,
+                      timestamp: now,
+                      text: trimmed,
+                    },
+                    ...r.internalNotes,
+                  ],
+                  activityHistory: [
+                    {
+                      id: `hist-${Date.now()}-n`,
+                      timestamp: now,
+                      actor: author,
+                      summary: "Added internal administrative note",
+                    },
+                    ...r.activityHistory,
+                  ],
+                }
+              : r
+          ),
+          activityLog: target
+            ? [
+                makeActivity("Added request note", `${target.referenceNumber}`, "requests", author),
+                ...prev.activityLog,
+              ].slice(0, 50)
+            : prev.activityLog,
+        };
+      });
+    },
+    []
+  );
+
+  const updateEmailRouting = useCallback((routing: EmailRoutingConfig) => {
+    setState((prev) => ({
+      ...prev,
+      emailRouting: routing,
+      activityLog: [
+        makeActivity(
+          "Updated request email routing",
+          `ARC → ${routing.arcDestination}; General → ${routing.generalDestination}`,
+          "requests"
+        ),
+        ...prev.activityLog,
+      ].slice(0, 50),
+    }));
+  }, []);
+
   const getRecipientsForGroup = useCallback(
     (
       group: RecipientGroupType,
@@ -513,6 +663,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         upsertAdminMember,
         removeAdminMember,
         submitInquiry,
+        addResidentRequest,
+        updateResidentRequest,
+        addRequestNote,
+        updateEmailRouting,
         getRecipientsForGroup,
       }}
     >

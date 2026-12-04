@@ -9,11 +9,12 @@ import { useDemo } from "@/lib/store";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/resources", label: "Resident Resources" },
+  { href: "/services", label: "Resident Services" },
+  { href: "/resources", label: "Resources" },
   { href: "/announcements", label: "Announcements" },
   { href: "/calendar", label: "Calendar" },
   { href: "/hoa", label: "HOA & Board" },
-  { href: "/documents", label: "Documents & Forms" },
+  { href: "/documents", label: "Documents" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -151,8 +152,13 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
               </h3>
               <ul className="space-y-2 text-sm">
                 <li>
+                  <Link href="/services" className="hover:text-white transition-colors">
+                    Resident Services &amp; Digital Forms
+                  </Link>
+                </li>
+                <li>
                   <Link href="/resources" className="hover:text-white transition-colors">
-                    Gate &amp; Pool Access
+                    Gate &amp; Pool Resources
                   </Link>
                 </li>
                 <li>

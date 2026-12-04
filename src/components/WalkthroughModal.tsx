@@ -12,71 +12,55 @@ interface WalkthroughModalProps {
 const STEPS = [
   {
     number: 1,
-    title: "Explore the redesigned neighborhood website",
+    title: "Explore the redesigned website & public governing documents",
     description:
-      "Browse the homepage, authentic TRACC photography, resident resources (gate, pool, utilities, maps), HOA board overview, and searchable documents.",
+      "Browse the homepage, authentic TRACC photography, public governing documents (no shared universal password), and HOA board overview.",
     href: "/",
     cta: "Open Homepage",
   },
   {
     number: 2,
-    title: "Switch to the Board Administration Portal",
+    title: "Test a digital Resident Service form (with sample data)",
     description:
-      "Use the top banner toggle to enter the board dashboard—no login required in this interactive prototype.",
-    href: "/admin",
-    cta: "Open Admin Dashboard",
+      "Try Reserve the Pool (2026 fee & holiday checks), Request Pool Access Card (27 rules & multi-owner signatures), Gate Access, or ARC Modification—complete with PDF download and simulated email preview.",
+    href: "/services",
+    cta: "Open Resident Services",
   },
   {
     number: 3,
+    title: "Review submitted requests in the Board Resident Requests queue",
+    description:
+      "Switch to the Board Administration Portal to filter requests, inspect details & simulated email notifications, assign a committee, add internal notes, and update status.",
+    href: "/admin/requests",
+    cta: "Open Request Queue",
+  },
+  {
+    number: 4,
     title: "Create and publish a community announcement",
     description:
-      "Draft a new neighborhood update, mark it as Important or Featured, preview it, and click Publish.",
+      "Draft a new neighborhood update, mark it as Important or Featured, preview it, and click Publish—then confirm it immediately appears on the public website.",
     href: "/admin/content",
     cta: "Go to Website Content",
   },
   {
-    number: 4,
-    title: "Return to the public website and see the update live",
-    description:
-      "Switch back to the public website to confirm your published announcement immediately appears on the homepage and announcements feed.",
-    href: "/announcements",
-    cta: "View Announcements",
-  },
-  {
     number: 5,
-    title: "Compose a neighborhood-wide email",
+    title: "Compose & simulate sending a neighborhood-wide email",
     description:
-      "Replace manual spreadsheets and Yahoo Mail BCC lists: pick a template, select a recipient group, see the live recipient count, and optionally cross-post to the website.",
+      "Pick a template, choose an audience group, preview the email, and confirm simulated delivery—then inspect Communication History.",
     href: "/admin/communications",
     cta: "Open Communications",
   },
   {
     number: 6,
-    title: "Simulate sending the email",
-    description:
-      "Preview the branded email, review recipient counts and formal-notice disclaimers, and confirm simulated delivery (no real emails are ever sent).",
-    href: "/admin/communications",
-    cta: "Try Send Workflow",
-  },
-  {
-    number: 7,
-    title: "Review communication history & delivery tracking",
-    description:
-      "Inspect simulated open/delivery statistics and flagged bounced email addresses in the Communication History tab.",
-    href: "/admin/communications?tab=history",
-    cta: "View History",
-  },
-  {
-    number: 8,
-    title: "Explore resident contact management",
+    title: "Explore resident contact management & CSV validator",
     description:
       "Filter the 132 fictional TRACC properties by missing contacts, duplicates, or bounced emails, edit a household record, or test the CSV import validator.",
     href: "/admin/contacts",
     cta: "Open Resident Contacts",
   },
   {
-    number: 9,
-    title: "Update a community event or document",
+    number: 7,
+    title: "Update a community event or document visibility",
     description:
       "Add or cancel a calendar event, or toggle a document between Public and Resident-Restricted visibility, then verify the change on the public site.",
     href: "/admin/documents",

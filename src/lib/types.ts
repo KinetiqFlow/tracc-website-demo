@@ -160,7 +160,14 @@ export interface ActivityLogEntry {
   actor: string;
   action: string;
   detail: string;
-  category: "content" | "communication" | "contacts" | "documents" | "calendar" | "permissions";
+  category:
+    | "content"
+    | "communication"
+    | "contacts"
+    | "documents"
+    | "calendar"
+    | "permissions"
+    | "requests";
 }
 
 export interface ContactInquiry {
@@ -174,6 +181,85 @@ export interface ContactInquiry {
   submittedAt: string;
 }
 
+// --- Resident Services & Digital Forms ---
+
+export type ResidentRequestType =
+  | "gate_remote"
+  | "gate_access"
+  | "homeowner_info"
+  | "pool_card"
+  | "pool_reservation"
+  | "arc_modification";
+
+export type ResidentRequestStatus =
+  | "New"
+  | "Under Review"
+  | "Additional Information Required"
+  | "Approved"
+  | "Declined"
+  | "Completed";
+
+export interface RequestAttachmentMeta {
+  id: string;
+  category: string;
+  fileName: string;
+  fileSize: string;
+}
+
+export interface RequestInternalNote {
+  id: string;
+  author: string;
+  timestamp: string;
+  text: string;
+}
+
+export interface RequestActivityItem {
+  id: string;
+  timestamp: string;
+  actor: string;
+  summary: string;
+}
+
+export interface SimulatedEmailPreview {
+  to: string;
+  from: string;
+  replyTo?: string;
+  subject: string;
+  body: string;
+  attachments: string[];
+  generatedAt: string;
+  providerNote: string;
+}
+
+export interface EmailRoutingConfig {
+  generalDestination: string; // reserveatcypresscreek@yahoo.com
+  arcDestination: "TRACC_ARC@yahoo.com" | "reserveatcypresscreek@yahoo.com";
+}
+
+export interface ResidentRequest {
+  id: string;
+  referenceNumber: string; // e.g. TRACC-2026-4102
+  type: ResidentRequestType;
+  typeLabel: string;
+  homeownerName: string;
+  propertyAddress: string;
+  email: string;
+  phone: string;
+  submittedAt: string; // ISO timestamp
+  status: ResidentRequestStatus;
+  assignedTo: string;
+  summary: string;
+  details: Record<string, string>;
+  hoaOfficeFields?: Record<string, string>;
+  attachments: RequestAttachmentMeta[];
+  boardEmailPreview: SimulatedEmailPreview;
+  homeownerEmailPreview: SimulatedEmailPreview;
+  internalNotes: RequestInternalNote[];
+  activityHistory: RequestActivityItem[];
+  sourceFormPdf: string;
+  isDemoData: boolean;
+}
+
 export interface DemoState {
   announcements: Announcement[];
   events: CommunityEvent[];
@@ -184,4 +270,6 @@ export interface DemoState {
   siteSettings: SiteSettings;
   activityLog: ActivityLogEntry[];
   inquiries: ContactInquiry[];
+  residentRequests: ResidentRequest[];
+  emailRouting: EmailRoutingConfig;
 }

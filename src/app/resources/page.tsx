@@ -272,6 +272,29 @@ export default function ResourcesPage() {
                 </p>
               </div>
             </div>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <Link
+                href="/services/gate-remote"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-pine-800 hover:bg-pine-900 text-white text-xs font-semibold transition-colors"
+              >
+                Request Gate Remote Online
+              </Link>
+              <Link
+                href="/services/gate-access"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-pine-50 hover:bg-pine-100 text-pine-900 border border-pine-200 text-xs font-semibold transition-colors"
+              >
+                Update Gate Code / Call Box
+              </Link>
+              <a
+                href="/documents/form-homeowner-gate.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-xs font-medium transition-colors"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                Blank PDF
+              </a>
+            </div>
             <div className="p-3.5 rounded-md bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs text-amber-950">
               <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
               <span>
@@ -329,24 +352,36 @@ export default function ResourcesPage() {
                 and 2 non-consecutive rentals per week. No rentals on major holidays.
               </li>
             </ul>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <Link
+                href="/services/pool-card"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-pine-800 hover:bg-pine-900 text-white text-xs font-semibold transition-colors"
+              >
+                Request Pool Access Card Online
+              </Link>
+              <Link
+                href="/services/pool-reservation"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-pine-50 hover:bg-pine-100 text-pine-900 border border-pine-200 text-xs font-semibold transition-colors"
+              >
+                Reserve the Pool Online
+              </Link>
               <a
                 href="/documents/form-pool-waiver.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-pine-800 hover:bg-pine-900 text-white text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-xs font-medium transition-colors"
               >
-                <FileDown className="w-4 h-4" />
-                Pool Waiver Form (PDF)
+                <FileDown className="w-3.5 h-3.5" />
+                2022 Waiver PDF
               </a>
               <a
                 href="/documents/form-pool-reservation-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white hover:bg-stone-100 text-stone-900 border border-stone-300 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-xs font-medium transition-colors"
               >
-                <FileDown className="w-4 h-4" />
-                Pool Reservation Form (PDF)
+                <FileDown className="w-3.5 h-3.5" />
+                2026 Reservation PDF
               </a>
             </div>
           </div>
@@ -514,21 +549,21 @@ export default function ResourcesPage() {
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-2.5">
+              <Link
+                href="/services/arc-modification"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-pine-800 hover:bg-pine-900 text-white text-sm font-semibold transition-colors"
+              >
+                Submit ARC Application Online
+              </Link>
               <a
                 href="/documents/form-arc-review.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-pine-800 hover:bg-pine-900 text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 text-xs font-medium transition-colors"
               >
-                <FileDown className="w-4 h-4" />
-                Download ARC Application (PDF)
+                <FileDown className="w-3.5 h-3.5" />
+                Download Blank ARC Form (PDF)
               </a>
-              <Link
-                href="/contact?category=Architectural+request"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-stone-100 hover:bg-stone-200 text-stone-900 text-sm font-medium transition-colors"
-              >
-                Ask the ARC Committee
-              </Link>
             </div>
           </div>
         </section>
