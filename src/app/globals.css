@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-bitter), Georgia, Cambria, serif;
+  --color-pine-950: #13241c;
+  --color-pine-900: #1b3328;
+  --color-pine-800: #244435;
+  --color-pine-700: #2f5745;
+  --color-pine-100: #e7efe9;
+  --color-pine-50: #f3f7f4;
+  --color-sand-700: #8c6d49;
+  --color-sand-600: #a6855d;
+  --color-sand-500: #bf9e77;
+  --color-sand-200: #ebd8c0;
+  --color-sand-100: #f6efe6;
+  --color-sand-50: #faf7f2;
+  --color-stone-950: #1c1917;
+  --color-stone-800: #292524;
+  --color-stone-700: #44403c;
+  --color-stone-600: #57534e;
+  --color-stone-500: #78716c;
+  --color-stone-300: #d6d3d1;
+  --color-stone-200: #e7e5e4;
+  --color-stone-100: #f5f4f0;
+  --color-stone-50: #faf9f6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-stone-50);
+  color: var(--color-stone-950);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-serif);
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-pine-700);
+  outline-offset: 2px;
+}
